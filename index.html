@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA SERIES</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10101c;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #6c35d9;
+  padding: 25px;
+  font-size: 28px;
+  font-weight: bold;
+}
+h2 { color: #d5baff; }
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+}
+button {
+  background: #6c35d9;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+}
+input {
+  padding: 14px;
+  width: 80%;
+  border-radius: 10px;
+  border: none;
+}
+.series {
+  background: #222238;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<header>🎬 IA SERIES</header>
+<h2>Bienvenue dans ton univers de séries</h2>
+<input id="search" placeholder="Rechercher une série...">
+<div class="categories">
+<button onclick="show('Romance')">❤️ Romance</button>
+<button onclick="show('Drame')">🎭 Drame</button>
+<button onclick="show('Action')">💥 Action</button>
+<button onclick="show('Comédie')">😂 Comédie</button>
+<button onclick="show('Horreur')">👻 Horreur</button>
+</div>
+<div id="results"></div>
+<script>
+const series = [
+{title:"Amour éternel", category:"Romance"},
+{title:"Le destin", category:"Drame"},
+{title:"Mission secrète", category:"Action"},
+{title:"Rire sans fin", category:"Comédie"},
+{title:"La maison hantée", category:"Horreur"}
+];
+function show(category) {
+const list = series.filter(s => s.category === category);
+document.getElementById("results").innerHTML =
+"<h2>"+category+"</h2>" +
+list.map(s => '<div class="series">🎬 '+s.title+'</div>').join("");
+}
+document.getElementById("search").addEventListener("input", function() {
+const q = this.value.toLowerCase();
+const list = series.filter(s => s.title.toLowerCase().includes(q));
+document.getElementById("results").innerHTML =
+list.map(s => '<div class="series">🎬 '+s.title+'</div>').join("");
+});
+show("Romance");
+</script>
+</body>
+</html>
